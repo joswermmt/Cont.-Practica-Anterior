@@ -1,0 +1,7 @@
+node_modules
+npm-debug.log
+.agents
+.gemini
+task.md
+implementation_plan.md
+walkthrough.md

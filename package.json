@@ -1,0 +1,14 @@
+{
+  "name": "devops-hola-mundo",
+  "version": "1.0.0",
+  "description": "Una aplicación web premium Hola Mundo para demostrar el ciclo DevOps",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "author": "ITLA DevOps Student",
+  "license": "ISC"
+}

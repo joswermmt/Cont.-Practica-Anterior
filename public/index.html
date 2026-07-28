@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps - ¡Hola Mundo!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <div class="badge">Práctica DevOps</div>
+            <h1>¡Hola Mundo!</h1>
+            <p class="subtitle">Ciclo de Entrega Continua & Contenedores</p>
+        </header>
+
+        <section class="card glass">
+            <div class="card-header">
+                <div class="status-pulse active"></div>
+                <h2>Estado de la Aplicación</h2>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">Host Contenedor</span>
+                    <span class="value" id="hostname">Cargando...</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Entorno</span>
+                    <span class="value badge-env" id="env-type">Cargando...</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Versión Node.js</span>
+                    <span class="value" id="node-version">Cargando...</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Plataforma</span>
+                    <span class="value" id="platform">Cargando...</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Memoria Libre / Total</span>
+                    <span class="value" id="memory">Cargando...</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Tiempo de Actividad</span>
+                    <span class="value" id="uptime">Cargando...</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="steps-card glass">
+            <h3>Ciclo DevOps Realizado</h3>
+            <ul class="steps-list">
+                <li class="step completed">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <h4>Aplicación Web "Hola Mundo"</h4>
+                        <p>Desarrollada en Node.js con Express y diseño premium con HTML5/CSS3.</p>
+                    </div>
+                </li>
+                <li class="step completed">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <h4>Dockerización (Dockerfile)</h4>
+                        <p>Empaquetada en una imagen Docker ligera y optimizada basada en Alpine Linux.</p>
+                    </div>
+                </li>
+                <li class="step current">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <h4>Publicación en Docker Hub</h4>
+                        <p>Subida y almacenamiento en un registro público listo para su despliegue.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <footer class="footer">
+            <p>Electiva II - Práctica Entrega Continua</p>
+        </footer>
+    </main>
+
+    <script>
+        async function fetchInfo() {
+            try {
+                const res = await fetch('/api/info');
+                const data = await res.json();
+                
+                document.getElementById('hostname').textContent = data.hostname;
+                document.getElementById('node-version').textContent = data.nodeVersion;
+                document.getElementById('platform').textContent = `${data.platform} (${data.arch})`;
+                document.getElementById('memory').textContent = `${data.memory.free} / ${data.memory.total}`;
+                
+                const uptimeMin = (data.uptime / 60).toFixed(1);
+                document.getElementById('uptime').textContent = `${uptimeMin} min`;
+
+                const envType = document.getElementById('env-type');
+                if (data.hostname !== osName() && (data.isDocker || data.hostname.length === 12 || isNaN(data.hostname.charAt(0)) === false)) {
+                    envType.textContent = 'DOCKER CONTAINER';
+                    envType.classList.add('docker');
+                } else {
+                    envType.textContent = 'LOCAL HOST';
+                    envType.classList.add('local');
+                }
+            } catch (err) {
+                console.error('Error cargando información:', err);
+            }
+        }
+
+        function osName() {
+            // Un fallback simple
+            return "localhost";
+        }
+
+        fetchInfo();
+        setInterval(fetchInfo, 5000);
+    </script>
+</body>
+</html>
